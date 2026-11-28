@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+html { scroll-behavior: smooth; }
+body {
+  @apply min-h-screen font-sans text-emerald-50 antialiased;
+  background: #04261c;
+}
+::selection { background: rgba(163, 230, 53, .35); }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .22); border-radius: 99px; }
+::-webkit-scrollbar-track { background: transparent; }
+select option { color: #04261c; background: #ecfdf5; }
+input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(1); opacity: .7; cursor: pointer; }
+input[type="range"] { accent-color: #a3e635; }
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-7xl px-4 sm:px-6; }
+
+  /* ---- glass surfaces ---- */
+  .glass { @apply rounded-3xl border border-white/20 bg-white/10 shadow-glass backdrop-blur-xl; }
+  .glass-soft { @apply rounded-2xl border border-white/10 bg-white/[.06] backdrop-blur-lg; }
+  .glass-strong { @apply rounded-3xl border border-white/15 bg-emerald-950/65 shadow-glass backdrop-blur-2xl; }
+  .glass-hover { @apply transition duration-300 hover:-translate-y-1 hover:border-lime-200/40 hover:bg-white/[.14] hover:shadow-glow; }
+
+  /* ---- buttons ---- */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-400 to-lime-300 px-5 py-2.5
+      text-sm font-semibold text-emerald-950 shadow-lg shadow-emerald-500/20 transition
+      hover:-translate-y-0.5 hover:brightness-110 active:translate-y-0 disabled:pointer-events-none disabled:opacity-50;
+  }
+  .btn-glass {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 py-2.5
+      text-sm font-semibold text-white backdrop-blur transition hover:-translate-y-0.5 hover:bg-white/20 disabled:pointer-events-none disabled:opacity-50;
+  }
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-rose-300/30 bg-rose-500/25 px-5 py-2.5
+      text-sm font-semibold text-rose-100 transition hover:bg-rose-500/40 disabled:pointer-events-none disabled:opacity-50;
+  }
+  .btn-sm { @apply px-3 py-1.5 text-xs; }
+
+  /* ---- forms ---- */
+  .inp {
+    @apply w-full rounded-xl border border-white/20 bg-white/10 px-4 py-2.5 text-sm text-white backdrop-blur
+      placeholder:text-emerald-100/50 transition focus:border-lime-300/60 focus:outline-none focus:ring-2 focus:ring-lime-300/40;
+  }
+  .label { @apply mb-1.5 block text-xs font-medium uppercase tracking-wide text-emerald-100/70; }
+
+  /* ---- misc ---- */
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-medium text-emerald-50 backdrop-blur; }
+  .gradient-text { @apply bg-gradient-to-r from-lime-200 via-emerald-300 to-teal-200 bg-clip-text text-transparent; }
+  .h-section { @apply font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl; }
+  .skeleton { @apply relative overflow-hidden rounded-xl bg-white/10; }
+  .skeleton::after {
+    content: ""; position: absolute; inset: 0; transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .16), transparent);
+    animation: shimmer 1.4s infinite;
+  }
+  .th { @apply whitespace-nowrap px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-emerald-100/70; }
+  .td { @apply whitespace-nowrap px-4 py-3 text-sm text-emerald-50; }
+}
+
+@media print {
+  body { background: #fff !important; color: #000 !important; }
+  header, footer, .no-print { display: none !important; }
+}
