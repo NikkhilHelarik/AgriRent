@@ -33,7 +33,7 @@ export default function Footer() {
         </div>
       </div>
       <p className="mt-6 text-center text-xs text-emerald-100/50">
-        © {new Date().getFullYear()} AgriRent · Photos by <a className="underline" href="https://unsplash.com" target="_blank" rel="noreferrer">Unsplash</a> · Icons by <a className="underline" href="https://fontawesome.com" target="_blank" rel="noreferrer">Font Awesome</a>
+        © {new Date().getFullYear()} AgriRent ·
       </p>
     </footer>
   );
